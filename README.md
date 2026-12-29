@@ -12,7 +12,8 @@ This project contains the assembler and emulator for the computer and a few prog
 - Harvard architecture
 - 2-stage fetch/execute pipeline
 - Unsigned ALU with carry and zero flags
-- 15 × 8-bit general-purpose registers r1-15, r0 is a zero register
+- 15 × 8-bit general-purpose registers R1-15
+- R0 is a zero register
 
 ### Memory
 
@@ -37,7 +38,7 @@ This project contains the assembler and emulator for the computer and a few prog
 
 The complete instruction set is documented in this spreadsheet:
 
-[ISA Spreadsheet]()
+[ISA Spreadsheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vSTzuuSuc4p4-iODS4qheJneatMMzJ4AMrag0WdWFAMJR-fUOOxub2XnzcEwpKXnKqE5m1hcEvzqURW/pubhtml)
 
 ## Software
 

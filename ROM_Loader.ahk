@@ -17,8 +17,6 @@ tr := {x: 1787, y: 61}
 
 page_keys := ["{b}", "{n}", "{m}"]
 
-input_file := "C:\Users\mjanu\OneDrive\Documents\cpu programs\program.txt"
-
 *F3:: {
     Send("{LCtrl up}{Alt up}")
     Reload
@@ -66,15 +64,17 @@ GridToScreen(r, c) {
 }
 
 F1:: {
-    global input_file, page_keys, delay
+    global page_keys, delay
 
     page_index := 1
     addr_r := 0
     addr_c := 0
     istr_r := 33
     istr_c := 0
+    
+    input_file := InputBox("Enter program file path")
 
-    Loop Read, input_file {
+    Loop Read, input_file.Value {
         if (A_Index >= 1025) {
             Send("{LCtrl up}{Alt up}")
             MsgBox("Error: too many instructions, Max 1024")
