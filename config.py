@@ -1,12 +1,13 @@
 from pathlib import Path
 
-BASE_DIR = Path(r"C:\Users\mjanu\Documents\cpu programs")
+BASE_DIR = Path(__file__).resolve().parent
+PROGRAMS_DIR = BASE_DIR / "Programs"
 
 # Default assembly file to assemble & run
-ASSEMBLY_FILE = BASE_DIR / "langtons ant.txt"
+ASSEMBLY_FILE = PROGRAMS_DIR / "langtons ant.txt"
 
 # Default assembled binary output file
-PROGRAM_FILE = BASE_DIR / "program.txt"
+PROGRAM_FILE = PROGRAMS_DIR / "program.txt"
 
 # Instructions per second
 IPS = 60

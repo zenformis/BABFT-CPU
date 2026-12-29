@@ -169,22 +169,22 @@ def main():
         description="Assemble CPU source into binary lines.",
     )
     parser.add_argument(
-        "-i",
-        "--input_path",
+        "--i",
+        "--assembly_file",
         type=Path,
         default=ASSEMBLY_FILE,
         help="Input assembly file",
     )
     parser.add_argument(
-        "-o",
-        "--output_path",
+        "--o",
+        "--program_file",
         type=Path,
         default=PROGRAM_FILE,
         help="Output binary program file",
     )
     args = parser.parse_args()
 
-    assemble_file(args.input_path, args.output_path)
+    assemble_file(args.i, args.o)
 
 
 if __name__ == "__main__":

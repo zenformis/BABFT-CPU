@@ -423,8 +423,8 @@ def main():
         description="Run binary program file",
     )
     parser.add_argument(
-        "program_file",
-        nargs="?",
+        "--i",
+        "--program_file",
         type=Path,
         default=PROGRAM_FILE,
         help="Path to binary program file (defaults to config.PROGRAM_FILE)",
@@ -437,7 +437,7 @@ def main():
     )
     args = parser.parse_args()
 
-    cpu = CPU(program_path=args.program_file, ips=args.ips)
+    cpu = CPU(program_path=args.i, ips=args.ips)
     cpu.run()
 
 

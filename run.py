@@ -9,11 +9,21 @@ from emulator import CPU
 def main():
     parser = argparse.ArgumentParser(description="Assemble and run a CPU program.")
     parser.add_argument(
-        "assembly_file",
-        nargs="?",
+        "--i",
+        "--assembly_file",
         type=Path,
         default=ASSEMBLY_FILE,
-        help="Path to assembly source file (defaults to config.ASSEMBLY_FILE)",
+        help="Assembly source file (defaults to config.ASSEMBLY_FILE)",
+    )
+    parser.add_argument(
+        "--o",
+        "--program_file",
+        nargs="?",
+        type=Path,
+        default=False,
+        const=PROGRAM_FILE,
+        help=("Optionally write output to provided file "
+              "(defaults to config.PROGRAM_FILE if file is omitted)"),
     )
     parser.add_argument(
         "--ips",
@@ -21,17 +31,12 @@ def main():
         default=IPS,
         help="Instructions per second (defaults to config.IPS)",
     )
-    parser.add_argument(
-        "--save-bin",
-        action="store_true",
-        help=f"Also write assembled binary to {PROGRAM_FILE}",
-    )
     args = parser.parse_args()
 
-    output_path = PROGRAM_FILE if args.save_bin else None
+    output_path = PROGRAM_FILE if args.o else None
 
     try:
-        binary_lines = assemble_file(args.assembly_file, output_path=output_path)
+        binary_lines = assemble_file(args.i, output_path=output_path)
     except AssemblerError as error:
         print(f"Assembly failed: {error}")
         return
